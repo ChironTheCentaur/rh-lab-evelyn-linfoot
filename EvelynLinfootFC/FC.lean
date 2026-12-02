@@ -1,4 +1,8 @@
-import EvelynLinfootFC.Main
+module
+
+public import EvelynLinfootFC.Main
+
+
 
 /-!
 # formal-conjectures `Erdos969.erdos_969.variants.evelyn_linfoot`, proved
@@ -7,6 +11,8 @@ The statement below is formal-conjectures' (`FormalConjectures/ErdosProblems/969
 `ea8e3e198ded6fc73efb7f5653b74b28ac4ae1a8`, `@[category research solved, AMS 11]`, proof `sorry` there), token for
 token; `controls/evelyn_linfoot_fc_fidelity.py` checks it. The proof is `EvelynLinfootFC.not_isLittleO`.
 -/
+
+@[expose] public section
 
 namespace Erdos969
 

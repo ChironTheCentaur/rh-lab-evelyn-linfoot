@@ -1,4 +1,8 @@
-import LeanClassics.TwoPowOmega
+module
+
+public import LeanClassics.TwoPowOmega
+
+
 
 /-!
 # `∑ μ(n)²/n^s = ζ(s)/ζ(2s)` and `∑ 2^{ω(n)}/n^s = ζ(s)²/ζ(2s)` for `Re s > 1`
@@ -14,6 +18,8 @@ Proof. `μ² = ζ * Q` with `Q(k²) = μ(k)` and `Q = 0` off the squares
 `LSeries_zeta_mul_Lseries_moebius` at `2s`). `2^ω = ζ * μ²` (`TwoPowOmega.two_pow_omega_eq`).
 Then Mathlib's `LSeries_mul'`.
 -/
+
+@[expose] public section
 
 open Complex ArithmeticFunction LSeries
 open scoped LSeries.notation ArithmeticFunction.zeta ArithmeticFunction.Moebius

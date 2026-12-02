@@ -1,5 +1,9 @@
-import EvelynLinfootFC.Defs
-import LeanClassics.SquarefreeLSeries
+module
+
+public import EvelynLinfootFC.Defs
+public import LeanClassics.SquarefreeLSeries
+
+
 
 /-!
 # The Mellin transform of the squarefree error term
@@ -14,6 +18,8 @@ on `t ≤ 1` (`g`). `G s = ∫_1^∞ E(⌊t⌋) t^{−s−1} dt` (`G`, as Mathli
 * `norm_G_le`: if `|E(⌊t⌋)| ≤ B + η t^{1/4}` for `t > 1`, then `‖G s‖ ≤ B/σ + η/(σ − 1/4)` for `σ = Re s > 1/4`.
 * `exists_bound`: `E = o(n^{1/4})` gives such a `B` for every `η > 0`.
 -/
+
+@[expose] public section
 
 open Complex Filter Asymptotics Topology MeasureTheory Set
 open scoped ArithmeticFunction.Moebius

@@ -1,4 +1,8 @@
-import LeanClassics.RatioSums
+module
+
+public import LeanClassics.RatioSums
+
+
 
 /-!
 # `∑_{n ≤ N} φ(n)/n² = (6/π²) log N + O(1)`
@@ -13,6 +17,8 @@ Proof. `φ(n)/n² = ∑_{d ∣ n} (μ(d)/d²)(1/(n/d))` (`RatioSums.totient_div_
 `summable_nat_rpow_inv`), and `log N |6/π² − ∑_{d ≤ N} μ(d)/d²| ≤ log N / N ≤ 1`
 (`SquarefreeCount.tail_le`). The constant is `π²/6 + 1 + ∑' log d/d²`.
 -/
+
+@[expose] public section
 
 open Real Finset
 

@@ -1,4 +1,8 @@
-import LeanClassics.TotientSum
+module
+
+public import LeanClassics.TotientSum
+
+
 
 /-!
 # `∑_{n ≤ N} σ(n) = π²N²/12 + O(N log N)`
@@ -12,6 +16,8 @@ Proof. `σ = ζ * id` (Mathlib's `zeta_mul_pow_eq_sigma`), so
 the sum of these errors is at most `(N/2)(1 + log N)` (Mathlib's `harmonic_le_one_add_log`),
 and `(N²/2) |π²/6 − ∑_{a ≤ N} 1/a²| ≤ N/2` (`tail_le`, from Mathlib's `hasSum_zeta_two`).
 -/
+
+@[expose] public section
 
 open Real Finset
 

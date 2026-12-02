@@ -1,6 +1,10 @@
-import EvelynLinfootFC.Mellin
-import LeanClassics.Hardy
-import LeanClassics.RealZeros
+module
+
+public import EvelynLinfootFC.Mellin
+public import LeanClassics.Hardy
+public import LeanClassics.RealZeros
+
+
 
 /-!
 # Evelyn–Linfoot: `E(x) = Q(x) − 6x/π²` is not `o(x^{1/4})`
@@ -27,6 +31,8 @@ Take a zero `ρ` of ζ on the critical line with `Im ρ > 0` (Hardy's theorem, `
 
 No RH, no zero certificate: the only arithmetic input about zeros is Hardy's theorem.
 -/
+
+@[expose] public section
 
 open Complex Filter Asymptotics Topology Set
 open scoped ComplexConjugate

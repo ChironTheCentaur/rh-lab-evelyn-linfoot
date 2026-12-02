@@ -1,4 +1,8 @@
-import Mathlib
+module
+
+public import Mathlib
+
+
 
 /-!
 # formal-conjectures' definitions for Erdős Problem 969, copied verbatim
@@ -9,6 +13,8 @@ formal-conjectures is on another toolchain and cannot be imported, so the defini
 token for token by `controls/evelyn_linfoot_fc_fidelity.py`. Only the module-system lines (`module`,
 `public import FormalConjecturesUtil`, `@[expose] public section`) and FC's `category`/`AMS` attributes are left out.
 -/
+
+@[expose] public section
 
 namespace Erdos969
 

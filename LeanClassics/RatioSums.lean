@@ -1,4 +1,8 @@
-import LeanClassics.SigmaSum
+module
+
+public import LeanClassics.SigmaSum
+
+
 
 /-!
 # `∑_{n ≤ N} φ(n)/n = 6N/π² + O(log N)` and `∑_{n ≤ N} σ(n)/n = π²N/6 + O(log N)`
@@ -14,6 +18,8 @@ Proof. `φ(n)/n = ∑_{d ∣ n} μ(d)/d` (Möbius inversion of Mathlib's `Nat.su
 `N ∑_{d ≤ N} g(d)/d` up to `∑_{d ≤ N} 1/d ≤ 1 + log N` (`floor_sum_le`). The remaining
 `N |c − ∑_{d ≤ N} g(d)/d| ≤ 1` comes from `SquarefreeCount.tail_le` and `SigmaSum.tail_le`.
 -/
+
+@[expose] public section
 
 open Real Finset
 

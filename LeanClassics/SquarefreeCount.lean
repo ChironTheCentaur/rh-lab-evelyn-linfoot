@@ -1,4 +1,8 @@
-import Mathlib
+module
+
+public import Mathlib
+
+
 
 /-!
 # Squarefree numbers: `#{n ≤ N squarefree} = 6N/π² + O(√N)`
@@ -11,6 +15,8 @@ so that `d² ∣ n ↔ d ∣ b`), hence `∑_{n ≤ N} μ(n)² = ∑_{d ≤ √N
 `LSeries_zeta_mul_Lseries_moebius` and `riemannZeta_two`), whose tail beyond `M` is at most `1/M`
 (`tail_le`).
 -/
+
+@[expose] public section
 
 open Real Finset ArithmeticFunction
 open scoped ArithmeticFunction.Moebius

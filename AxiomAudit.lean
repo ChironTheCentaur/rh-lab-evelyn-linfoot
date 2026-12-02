@@ -1,4 +1,9 @@
-import EvelynLinfootSquarefree
+module
+
+public import EvelynLinfootSquarefree
+
+
+@[expose] public section
 
 #print axioms Erdos969.erdos_969.variants.evelyn_linfoot
 #print axioms Erdos969.squarefreeCounting_ten

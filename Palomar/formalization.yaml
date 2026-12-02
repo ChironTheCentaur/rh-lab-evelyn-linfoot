@@ -1,0 +1,97 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: v0.4
+project:
+  name: 'Evelyn–Linfoot Ω(x^(1/4)) Lower Bound for the Squarefree Counting Error (Erdős Problem #969)'
+  description: Complete Lean 4 / Mathlib formalization of the Evelyn–Linfoot (1931) / Moser–MacLeod theorem
+    that the error term E(x) = Q(x) - (6/π²) x in the squarefree counting function satisfies E(x) ≠ o(x^(1/4))
+    (Erdos969.erdos_969.variants.evelyn_linfoot in google-deepmind/formal-conjectures). The proof passes
+    to the Mellin transform G(s) = ∫_1^∞ E(⌊t⌋) t^(-s-1) dt, establishes ζ(s)(1 - (6/π²)ζ(2s)) = ζ(2s)
+    s G(s) on {Re s > 1/4, Im s > 0}, and derives a contradiction using Hardy's theorem on critical-line
+    zeros of ζ(s) and the functional equation.
+  authors:
+  - Skyler Niedzielski
+  license: Apache-2.0
+  responsible_maintainers:
+  - Skyler Niedzielski
+classification:
+  arxiv:
+  - math.NT
+  msc2020:
+  - 11N37
+  - 11M06
+sources:
+- title: On a problem in the additive theory of numbers (II)
+  authors:
+  - C. J. A. Evelyn
+  - E. H. Linfoot
+  type: paper
+  location: J. Reine Angew. Math. 164 (1931), 131-140
+  relationship: formalizes
+  author_endorsement: n/a
+  note: Establishes the Ω(x^(1/4)) oscillation bound for the squarefree counting error term.
+- title: The error term for the squarefree integers
+  authors:
+  - Leo Moser
+  - R. A. MacLeod
+  type: paper
+  location: Canadian Mathematical Bulletin 9 (1966), 303-306
+  relationship: formalizes
+  author_endorsement: n/a
+  note: Reference cited in FormalConjectures/ErdosProblems/969.lean for the squarefree error term.
+- title: Zeta23 and PrimeNumberTheoremAnd analytic number theory modules
+  authors:
+  - Alex Kontorovich
+  - Terence Tao
+  - Anthropic PBC
+  type: repository
+  location: Adapted Zeta23/ and FromPNTPlus/ analytic modules included in this repository
+  relationship: adapts
+  author_endorsement: not-contacted
+  note: Supplies analytic zeta infrastructure used to prove Hardy's theorem and zero non-vanishing on
+    (0, 1).
+completeness:
+  scope: partial
+  note: Proves the solved Evelyn–Linfoot Ω(x^(1/4)) lower bound (erdos_969.variants.evelyn_linfoot). The
+    open exact order of magnitude (erdos_969) and the PNT o(√x) upper bound are not claimed in this entry.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+automation:
+  methods:
+  - method: agent
+    models:
+    - Claude Opus
+    - Gemini
+    framework: Antigravity agentic Lean 4 workflow
+    tool_setup: Human-directed AI proof-engineering workflow using Lean 4.35.0, Mathlib, verbatim statement-matching
+      audits against google-deepmind/formal-conjectures, and local axiom audits.
+    cost:
+      wall_time: not tracked
+      spend_usd: subscription-based
+      hardware: local machine
+    prompting_notes: Combined Mellin-transform analytic continuation of the squarefree error term with
+      Hardy's critical-line zero theorem (LeanClassics.Hardy) and functional-equation zero-accumulation
+      contradiction.
+  spend_usd: subscription-based
+  notes: Directed and maintained by Skyler Niedzielski using AI coding agents for proof search and Lean
+    formalization, with automated statement-fidelity and axiom checks.
+fidelity:
+  divergences: None relative to FormalConjectures/ErdosProblems/969.lean; all definitions and the theorem
+    statement match verbatim.
+review:
+  status: self-assessed
+  reviewers:
+  - Skyler Niedzielski
+  notes: 'All target theorems were checked verbatim against google-deepmind/formal-conjectures, compiled
+    cleanly under Lean 4.35.0, and audited with #print axioms.'
+alignment:
+  namespace: Erdos969
+  statements:
+  - source: 'Evelyn–Linfoot (1931), E(x) = Ω(x^(1/4)) (Erdős #969)'
+    lean: Erdos969.erdos_969.variants.evelyn_linfoot
+    module: EvelynLinfootFC.FC
+    status: proved
+    note: Verbatim match to FormalConjectures.
+acknowledgements: Built on Lean 4, Mathlib, problem statements from google-deepmind/formal-conjectures
+  and erdosproblems.com, and adapted analytic number theory infrastructure from PrimeNumberTheoremAnd
+  and Zeta23 (Anthropic PBC).

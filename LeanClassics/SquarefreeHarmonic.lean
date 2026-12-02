@@ -1,4 +1,8 @@
-import LeanClassics.TotientLogSum
+module
+
+public import LeanClassics.TotientLogSum
+
+
 
 /-!
 # `∑_{n ≤ N} μ(n)²/n = (6/π²) log N + O(1)`
@@ -15,6 +19,8 @@ Proof. `μ(n)² = ∑_{k² ∣ n} μ(k)` (`SquarefreeCount.sum_moebius_sq_dvd`) 
 (`TotientLogSum.summable_log_div_sq`) and `log N |6/π² − ∑_{k ≤ N} μ(k)/k²| ≤ 1`
 (`SquarefreeCount.tail_le`), the constant is `π²/6 + 4 ∑' log k/k² + 1`.
 -/
+
+@[expose] public section
 
 open Real Finset
 
