@@ -35,20 +35,10 @@ sources:
   - R. A. MacLeod
   type: paper
   location: Canadian Mathematical Bulletin 9 (1966), 303-306
-  relationship: formalizes
+  relationship: background
   author_endorsement: n/a
-  note: Reference cited in FormalConjectures/ErdosProblems/969.lean for the squarefree error term.
-- title: Zeta23 and PrimeNumberTheoremAnd analytic number theory modules
-  authors:
-  - Alex Kontorovich
-  - Terence Tao
-  - Anthropic PBC
-  type: repository
-  location: Adapted Zeta23/ and FromPNTPlus/ analytic modules included in this repository
-  relationship: adapts
-  author_endorsement: not-contacted
-  note: Supplies analytic zeta infrastructure used to prove Hardy's theorem and zero non-vanishing on
-    (0, 1).
+  note: Later paper on the squarefree error term cited in FormalConjectures/ErdosProblems/969.lean (the
+    Ω(x^(1/4)) lower bound formalized here is due to Evelyn–Linfoot 1931).
 completeness:
   scope: partial
   note: Proves the solved Evelyn–Linfoot Ω(x^(1/4)) lower bound (erdos_969.variants.evelyn_linfoot). The
@@ -76,14 +66,14 @@ automation:
   notes: Directed and maintained by Skyler Niedzielski using AI coding agents for proof search and Lean
     formalization, with automated statement-fidelity and axiom checks.
 fidelity:
-  divergences: None relative to FormalConjectures/ErdosProblems/969.lean; all definitions and the theorem
-    statement match verbatim.
+  divergences: None relative to FormalConjectures/ErdosProblems/969.lean at commit ea8e3e198ded6fc73efb7f5653b74b28ac4ae1a8;
+    all definitions and the theorem statement match verbatim.
 review:
   status: self-assessed
   reviewers:
   - Skyler Niedzielski
-  notes: 'All target theorems were checked verbatim against google-deepmind/formal-conjectures, compiled
-    cleanly under Lean 4.35.0, and audited with #print axioms.'
+  notes: 'Target theorem checked verbatim against google-deepmind/formal-conjectures at commit ea8e3e198ded6fc73efb7f5653b74b28ac4ae1a8,
+    compiled cleanly under Lean 4.35.0, and audited with #print axioms.'
 alignment:
   namespace: Erdos969
   statements:
@@ -95,3 +85,16 @@ alignment:
 acknowledgements: Built on Lean 4, Mathlib, problem statements from google-deepmind/formal-conjectures
   and erdosproblems.com, and adapted analytic number theory infrastructure from PrimeNumberTheoremAnd
   and Zeta23 (Anthropic PBC).
+related_formalizations:
+- id: https://github.com/google-deepmind/formal-conjectures/blob/ea8e3e198ded6fc73efb7f5653b74b28ac4ae1a8/FormalConjectures/ErdosProblems/969.lean
+  relationship: builds-on
+  note: Reproduces `squarefreeCounting`, `squarefreeCountingError`, and `erdos_969.variants.evelyn_linfoot`
+    verbatim.
+- id: https://github.com/anthropics/zeta-23-lean/tree/e1a4e6508154ea59f030480661590a9fe3018011
+  relationship: adapts
+  note: Adapts a subset of Anthropic PBC's zeta-23-lean (Apache-2.0, `Zeta23/`), ported to Lean v4.35.0
+    / Mathlib `56a005855ea1`, for analytic number theory, explicit-formula, and zeta-function infrastructure.
+- id: https://github.com/AlexKontorovich/PrimeNumberTheoremAnd/tree/6a380f0c4658c04a420a9eb00b1ed62a1e3fde01
+  relationship: adapts
+  note: Transitively adapts modules from PrimeNumberTheoremAnd (Apache-2.0, tag v4.32.2) included under
+    `Zeta23/FromPNTPlus/` via zeta-23-lean, preserving upstream file notices and commit provenance.
