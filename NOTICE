@@ -2,7 +2,7 @@ EvelynLinfootSquarefree (standalone package)
 Copyright 2026 Sky (GitHub: ChironTheCentaur)
 
 The original work in this package (EvelynLinfootFC/, LeanClassics/, EvelynLinfootSquarefree.lean, check.py,
-AxiomAudit.lean, PlantedSorry.lean, controls/) is licensed under the Apache License, Version 2.0 (see LICENSE).
+AxiomAudit.lean, Palomar/, AUDIT.txt, MANIFEST.sha256) is licensed under the Apache License, Version 2.0 (see LICENSE).
 
 The definitions `squarefreeCounting`, `squarefreeCountingError`, the example `squarefreeCounting_ten` and the
 statement of `erdos_969.variants.evelyn_linfoot` in EvelynLinfootFC/ are copied verbatim from
@@ -13,3 +13,5 @@ Zeta23/ is a subset of zeta-23-lean, Copyright 2026 Anthropic, PBC, licensed und
 (LICENSE.zeta23, NOTICE.zeta23), as ported to Lean v4.35.0 / Mathlib 56a005855ea1. It is not relicensed.
 
 Mathlib and the Lean toolchain packages are fetched at build time and are not included.
+
+Historical note: pre-Palomar negative-control files (PlantedSorry.lean and controls/) existed only at commit a9c1ebadeb and are not included in this revision.
